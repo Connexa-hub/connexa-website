@@ -195,13 +195,13 @@ export const products: Product[] = [
     status: 'active',
     live: false,
     audience: 'Independent sellers & shoppers',
-    color: '#1d7a4f',
+    color: '#0f6b4f',
     glyph: 'E',
-    features: ['Seller storefronts', 'Shopper app + web portal', 'Admin console', 'Trust & payments built in'],
+    features: ['Seller storefronts', 'Shopper app + web portal', 'Admin console', 'Stores near you + deals first'],
     channel: { label: 'Everneed WhatsApp Channel', url: EVERNEED_WHATSAPP, audience: 'Sellers & shoppers' },
     repo: 'https://github.com/Connexa-hub/Everneed',
     syncNote:
-      'The real Everneed screens are prepared from the Everneed repository and will replace this shell section exactly as they look in the product.',
+      'This section is refreshed from the Everneed repository as the product changes: real logo, real captured screens and exact tokens (brand #0F6B4F, deep #0B3D2E, gold #E3B93E, cream #FAF6EE) stay true to the app, and status stays honest until launch.',
   },
   {
     slug: 'omni',
@@ -212,13 +212,13 @@ export const products: Product[] = [
     status: 'reviving',
     live: false,
     audience: 'Builders & developers',
-    color: '#2bb3c0',
+    color: '#00c7b7',
     glyph: 'O',
-    features: ['Multi-agent workspace', 'Plan, generate, review', 'Enterprise-style flow'],
+    features: ['Specialist agents: plan, build, review', 'Editor + terminal in one canvas', 'Omni-Glass dark workspace'],
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Builders & partners' },
     repo: 'https://github.com/Connexa-hub/Omniv2',
     syncNote:
-      'The real Omni screens are prepared from the Omni repository and will replace this shell section exactly as they look in the product.',
+      'This section is refreshed from the Omni repository as the product changes: Omni-Glass tokens (#0A0A0A, teal #00C7B7) and workspace layout stay exact, and the real logo replaces the typographic mark once the product carries one.',
   },
   {
     slug: 'addis',
@@ -229,13 +229,13 @@ export const products: Product[] = [
     status: 'reviving',
     live: false,
     audience: 'Everyday banking users',
-    color: '#2563eb',
+    color: '#1e3a8a',
     glyph: 'A',
     features: ['Wallet & transfers', 'VTU services', 'QR payments', 'Admin panel'],
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Early users' },
     repo: 'https://github.com/Connexa-hub/Addis-mobile',
     syncNote:
-      'The real Addis screens are prepared from the Addis-mobile repository and will replace this shell section exactly as they look in the product.',
+      'This section is refreshed from the Addis-mobile repository as the product changes: real logo and navy/cyan tokens stay exact, and status moves only when banking truly opens.',
   },
   {
     slug: 'add-is',
@@ -246,13 +246,13 @@ export const products: Product[] = [
     status: 'reviving',
     live: false,
     audience: 'Anyone paying bills',
-    color: '#e0651f',
+    color: '#6366f1',
     glyph: '+',
     features: ['Airtime & data', 'TV & electricity', 'Wallet', 'KYC-ready'],
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Early users' },
     repo: 'https://github.com/Connexa-hub/Add-is',
     syncNote:
-      'The real Add-is screens are prepared from the Add-is repository and will replace this shell section exactly as they look in the product.',
+      'This section is refreshed from the Add-is repository as the product changes: real app icon and indigo/teal theme stay exact, and status moves only when payments truly open.',
   },
   {
     slug: 'unipay',
@@ -269,7 +269,7 @@ export const products: Product[] = [
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Developers' },
     repo: 'https://github.com/Connexa-hub/Unipay',
     syncNote:
-      'The real Unipay screens are prepared from the Unipay repository and will replace this shell section exactly as they look in the product.',
+      'This section is refreshed from the Unipay repository as the library changes: the code shown is the real public interface, and the package list follows the repository exactly.',
   },
   {
     slug: 'simgateway',
@@ -280,13 +280,13 @@ export const products: Product[] = [
     status: 'reviving',
     live: false,
     audience: 'Power users & small teams',
-    color: '#0e7490',
+    color: '#2563eb',
     glyph: 'S',
     features: ['Phone-as-gateway', 'Call bridging', 'Android native'],
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Early users' },
     repo: 'https://github.com/Connexa-hub/SimGateway',
     syncNote:
-      'The real SimGateway screens are prepared from the SimGateway repository and will replace this shell section exactly as they look in the product.',
+      'This section is refreshed from the SimGateway repository at every stage: real icon and colours stay exact, and the stage label moves only when the product does.',
   },
 ];
 
