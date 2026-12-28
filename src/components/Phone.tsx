@@ -17,7 +17,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
   const tabs = ['Screen', 'Features', 'Get it'];
   return (
     <div className={`v4-phone${big ? ' v4-phone-big' : ''}`}
-      onTouchStart={(e) => { startX.current = e.touches[0].clientX; }}
+      onTouchStart={(e) => { if (p.slug !== 'everneed') startX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
         if (startX.current == null) return;
         const dx = e.changedTouches[0].clientX - startX.current;
@@ -28,7 +28,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
       <div className="v4-notch" />
       <div className="v4-screen" style={{ ['--app' as string]: p.color }}>
         {tab === 0 && (p.slug === 'everneed' ? (
-          <iframe className="v4-live" src="/apps/everneed/index.html" title="Everneed real app preview" loading="lazy" />
+          <iframe className="v4-live" src="/apps/everneed/index.html#/home" scrolling="yes" title="Everneed real app preview" loading="lazy" />
         ) : shot ? (
           <img className="v4-shot" src={shot} alt={`${p.name} — real captured screen`} />
         ) : (
