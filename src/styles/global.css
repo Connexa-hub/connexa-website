@@ -406,7 +406,7 @@ img,iframe,video{max-width:100%}
 @media(max-width:720px){.ps-featured{grid-template-columns:minmax(0,1fr)}}
 
 /* v9: realistic fixed 3D phone — never expands, app scrolls inside */
-.phone-wrap{width:min(340px,86vw,calc(78dvh * 9 / 19.5));margin:0 auto;perspective:1400px}
+.phone-wrap{width:min(320px,84vw);margin:0 auto;perspective:1400px}
 .v4-phone{position:relative;width:100%!important;max-width:100%!important;aspect-ratio:9/19.5;max-height:78dvh;margin:0;padding:0;border:0;border-radius:52px;background:linear-gradient(145deg,#3a3f44,#0c0d0e 28%,#23272b 55%,#050606 80%,#2e3338);box-shadow:inset 0 0 0 2px #4a5057,inset 0 0 0 5px #0a0b0c,18px 34px 60px rgba(0,0,0,.55),-8px 18px 34px rgba(0,0,0,.35);transform:rotateY(-8deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .5s ease;flex:none}
 .v4-phone:hover{transform:rotateY(-2deg) rotateX(0)}
 .v4-phone-big{width:100%!important}
@@ -419,3 +419,15 @@ img,iframe,video{max-width:100%}
 .v4-app-home,.v4-app-page{flex:1;min-height:0;overflow-y:auto}
 .v4-tabs{margin-top:16px}
 @media(max-width:820px){.v4-phone,.v4-phone:hover{transform:none}}
+
+/* v10: true-viewport scaled app — no squeeze, phone less dominant */
+.v4-live-wrap{position:absolute;inset:0;overflow:hidden;background:#faf6ee}
+.v4-live{position:absolute;top:0;left:0;inset:auto;max-width:none;transform-origin:top left}
+
+/* v10 mobile: wider phone, zero transforms — touch scroll belongs to app */
+@media(max-width:820px){
+ .phone-wrap{width:min(390px,94vw);perspective:none}
+ .v4-phone,.v4-phone:hover{transform:none!important;max-height:none;aspect-ratio:auto;height:min(74dvh,760px)}
+ .v4-live{transform:none}
+}
+.v4-phone{max-height:none}
