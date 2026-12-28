@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { productBySlug } from '../data/products';
 import Gate from '../components/Gate';
 const p = productBySlug('everneed')!;
-const GATED = /sign in|log ?in|create|checkout|buy now|sell|open.*store|register|get started/i;
+const GATED = /sign in|log ?in|create account|checkout|buy now|register/i;
 export default function EverneedPortal() {
   const [gate, setGate] = useState(false);
   const ref = useRef<HTMLIFrameElement>(null);
@@ -24,7 +24,7 @@ export default function EverneedPortal() {
         <span className="ps-badge">Preview · staging test data · not live for shopping</span>
         <button className="ps-ghost" onClick={() => setGate(true)}>Log in / Get the app</button>
       </div>
-      <iframe ref={ref} onLoad={hook} className="portal-frame" src="/apps/everneed/index.html" title="Everneed real web app preview" />
+      <iframe ref={ref} onLoad={hook} className="portal-frame" src="/apps/everneed/index.html#/home" scrolling="yes" title="Everneed real web app preview" />
       {gate && <Gate p={p} onClose={() => setGate(false)} />}
     </section>
   );
