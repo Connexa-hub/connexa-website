@@ -301,12 +301,13 @@ export const connexaChannel: Channel = {
 };
 
 export const socials = [
-  { label: 'Instagram', url: 'https://instagram.com/everneed.marketplace' },
-  { label: 'Threads', url: 'https://threads.com/@everneed.marketplace' },
-  { label: 'TikTok', url: 'https://tiktok.com/@everneedstore' },
-  { label: 'Pinterest', url: 'https://pinterest.com/everneedmarketplace' },
-  { label: 'Facebook Group', url: 'https://facebook.com/groups/2034064600594908' },
-  { label: 'YouTube', url: 'https://youtube.com/@ConnexaHub' },
-  { label: 'LinkedIn', url: 'https://linkedin.com/in/isreal-akinade-b6a2b5458' },
+  { label: 'Connexa Hub YouTube', url: 'https://youtube.com/@ConnexaHub' },
+  { label: 'Connexa Hub WhatsApp', url: CONNEXA_WHATSAPP },
+  { label: 'Everneed Instagram', url: 'https://instagram.com/everneed.marketplace' },
+  { label: 'Everneed Threads', url: 'https://threads.com/@everneed.marketplace' },
+  { label: 'Everneed X', url: 'https://x.com/everneedmarket' },
+  { label: 'Everneed TikTok', url: 'https://tiktok.com/@everneedstore' },
+  { label: 'Everneed Pinterest', url: 'https://pinterest.com/everneedmarketplace' },
+  { label: 'Everneed Facebook Group', url: 'https://facebook.com/groups/2034064600594908' },
   { label: 'GitHub', url: 'https://github.com/Connexa-hub' },
 ];
