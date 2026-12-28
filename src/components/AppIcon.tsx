@@ -6,11 +6,10 @@ import sim from '../worlds/simgateway/icon.svg';
 import ungrid from '../worlds/ungrid/icon.svg';
 import cairn from '../worlds/cairn/icon.svg';
 import player from '../worlds/player/icon.png';
-/* Product-true generated marks where repo carries no icon asset yet
-   (Buildora B+amber orb, BOQQuote midnight/lime, Omni nodes, Unipay U).
-   Replace with real repo icon when exported — labelled in sync notes. */
-import buildora from '../assets/icons/buildora.svg';
-import boqquote from '../assets/icons/boqquote.svg';
+/* Real exported app icons for Buildora/BOQQuote/UNGRID/Cairn/Lucent.
+   Omni/Unipay marks remain product-true until their repos export icons. */
+import buildora from '../worlds/buildora/icon.svg';
+import boqquote from '../worlds/boqquote/icon.svg';
 import omni from '../assets/icons/omni.svg';
 import unipay from '../assets/icons/unipay.svg';
 

@@ -4,9 +4,7 @@ import Home from './pages/Home';
 import Founder from './pages/Founder';
 import Join from './pages/Join';
 import Store from './pages/Store';
-import EverneedPortal from './pages/EverneedPortal';
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import BuildoraPortal from './pages/BuildoraPortal';
 import EverneedWorld from './worlds/everneed';
 import UngridWorld from './worlds/ungrid';
 import BoqquoteWorld from './worlds/boqquote';
@@ -25,17 +23,16 @@ import SimGatewayWorld from './worlds/simgateway';
  * 2. add the product to src/data/products.ts
  * 3. add one <Route> line below
  */
-function ScrollTop(){const {pathname,hash}=useLocation();useEffect(()=>{if(hash){document.querySelector(hash)?.scrollIntoView();}else window.scrollTo(0,0);},[pathname,hash]);return null;}
 export default function App() {
   return (
-    <><ScrollTop /><Routes>
+    <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/everneed" element={<EverneedWorld />} />
-        <Route path="/everneed/app" element={<EverneedPortal />} />
         <Route path="/ungrid" element={<UngridWorld />} />
         <Route path="/boqquote" element={<BoqquoteWorld />} />
         <Route path="/buildora" element={<BuildoraWorld />} />
+        <Route path="/buildora/portal" element={<BuildoraPortal />} />
         <Route path="/player" element={<PlayerWorld />} />
         <Route path="/omni" element={<OmniWorld />} />
         <Route path="/cairn" element={<CairnWorld />} />
@@ -48,6 +45,6 @@ export default function App() {
         <Route path="/join" element={<Join />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
-    </Routes></>
+    </Routes>
   );
 }
