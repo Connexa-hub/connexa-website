@@ -379,3 +379,28 @@ h1 em{color:var(--gold);font-style:normal}
 .v4-live{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;pointer-events:auto}
 .portal-frame{touch-action:pan-y;overscroll-behavior:contain}
 .v4-notch{pointer-events:none}
+.shot-count{position:absolute;bottom:18px;color:#faf6ee;font-weight:700}
+.ps-row{flex-wrap:wrap}.ps-row-shots{flex-basis:100%}
+/* v8: no horizontal over-scroll / zoom feel on phones */
+html,body{overflow-x:clip;max-width:100%}
+body{position:relative}
+img,iframe,video{max-width:100%}
+.wrap,.nav-inner,.ps,.ps-list,.ps-row,.ps-featured,.v4-hero,.v4-two,.v4-world-phones{min-width:0;max-width:100%}
+.ps-row-shots{flex:1 1 100%;min-width:0;max-width:100%;overflow:hidden}
+.shot-wrap{max-width:100%;min-width:0;overflow:hidden}
+.shot-track{width:100%;max-width:100%;min-width:0;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.shot-dots{max-width:100%}
+.ps-shots{max-width:100%;min-width:0;overscroll-behavior-x:contain}
+.ps-sheet{max-width:min(760px,100%)}
+.ps-overlay{overflow-x:hidden}
+.v4-phone,.v4-phone-big{max-width:calc(100vw - 40px)}
+.world-glow{max-width:100vw}
+@media(max-width:720px){
+ .wrap{padding:0 16px}
+ .ps-row{gap:12px}
+ .ps-install,.ps-notify{padding:9px 16px}
+ .shot-compact .shot-item img{height:170px;max-width:72vw}
+}
+.ps-featured{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.ps-featured-copy,.ps-featured-phone{min-width:0}
+@media(max-width:720px){.ps-featured{grid-template-columns:minmax(0,1fr)}}
