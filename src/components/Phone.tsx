@@ -16,6 +16,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
   const shot = p.slug === 'everneed' ? everneedShot : p.slug === 'player' ? playerShot : null;
   const tabs = ['Screen', 'Features', 'Get it'];
   return (
+    <div className="phone-wrap">
     <div className={`v4-phone${big ? ' v4-phone-big' : ''}`}
       onTouchStart={(e) => { if (p.slug !== 'everneed') startX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
@@ -25,7 +26,10 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
         if (dx > 40) setTab(Math.max(0, tab - 1));
         startX.current = null;
       }}>
-      <div className="v4-notch" />
+      <span className="phone-btn phone-btn-vol" aria-hidden="true" />
+      <span className="phone-btn phone-btn-vol2" aria-hidden="true" />
+      <span className="phone-btn phone-btn-power" aria-hidden="true" />
+      <div className="v4-notch" aria-hidden="true" />
       <div className="v4-screen" style={{ ['--app' as string]: p.color }}>
         {tab === 0 && (p.slug === 'everneed' ? (
           <iframe className="v4-live" src="/apps/everneed/index.html#/home" scrolling="yes" title="Everneed real app preview" loading="lazy" />
@@ -66,6 +70,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
           </div>
         )}
       </div>
+    </div>
       <div className="v4-tabs" role="tablist" aria-label={`${p.name} phone tabs`}>
         {tabs.map((t, i) => (
           <button key={t} role="tab" aria-selected={tab === i}
