@@ -1,10 +1,39 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../data/products';
 import AppIcon from './AppIcon';
 import Gate from './Gate';
 import everneedShot from '../worlds/everneed/real-home.png';
 import playerShot from '../worlds/player/shot-1.webp';
+
+
+/** Everneed live preview rendered at the app's true 390px viewport,
+    then scaled down to fit the phone screen — layout/text never squeeze. */
+function ScaledEverneed() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ scale: 0.82, w: 390, h: 844 });
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const fit = () => {
+      const w = el.clientWidth, h = el.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      // Mobile: NO transform on the iframe (Android touch-scroll breaks
+      // inside transformed iframes) — phone widens, app runs 1:1.
+      if (window.innerWidth <= 820) setBox({ scale: 1, w, h });
+      else setBox({ scale: w / 390, w: 390, h: Math.round(h / (w / 390)) });
+    };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div className="v4-live-wrap" ref={ref}>
+      <iframe className="v4-live" src="/apps/everneed/index.html#/home" scrolling="yes"
+        title="Everneed real app preview" loading="lazy"
+        style={{ width: box.w, height: box.h, transform: box.scale === 1 ? 'none' : `scale(${box.scale})` }} />
+    </div>
+  );
+}
 
 /** Interactive phone: swipe/tap tabs — Screen · Features · Get it.
     Real captured screenshot where one exists (Everneed, Lucent);
@@ -18,8 +47,8 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
   return (
     <div className="phone-wrap">
     <div className={`v4-phone${big ? ' v4-phone-big' : ''}`}
-      onTouchStart={(e) => { if (p.slug !== 'everneed') startX.current = e.touches[0].clientX; }}
-      onTouchEnd={(e) => {
+      onTouchStart={p.slug === 'everneed' ? undefined : (e) => { startX.current = e.touches[0].clientX; }}
+      onTouchEnd={p.slug === 'everneed' ? undefined : (e) => {
         if (startX.current == null) return;
         const dx = e.changedTouches[0].clientX - startX.current;
         if (dx < -40) setTab(Math.min(2, tab + 1));
@@ -32,7 +61,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
       <div className="v4-notch" aria-hidden="true" />
       <div className="v4-screen" style={{ ['--app' as string]: p.color }}>
         {tab === 0 && (p.slug === 'everneed' ? (
-          <iframe className="v4-live" src="/apps/everneed/index.html#/home" scrolling="yes" title="Everneed real app preview" loading="lazy" />
+          <ScaledEverneed />
         ) : shot ? (
           <img className="v4-shot" src={shot} alt={`${p.name} — real captured screen`} />
         ) : (
