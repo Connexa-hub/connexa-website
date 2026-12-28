@@ -4,6 +4,7 @@ import type { Product } from '../data/products';
 import ShareBar from './ShareBar';
 import AppIcon from './AppIcon';
 import Phone from './Phone';
+import ScreenshotCarousel from './ScreenshotCarousel';
 
 /**
  * Fixed pattern for every product world:
@@ -11,7 +12,7 @@ import Phone from './Phone';
  * Status + download → Join that product's own channel → Share.
  * Each world supplies only its screens as children.
  */
-export default function WorldPage({ product, children }: { product: Product; children: ReactNode }) {
+export default function WorldPage({ product }: { product: Product; children?: ReactNode }) {
   const { channel } = product;
   return (
     <>
@@ -43,8 +44,10 @@ export default function WorldPage({ product, children }: { product: Product; chi
 
       <section id="inside" className="section" style={{ paddingTop: 12 }}>
         <div className="wrap">
-          <h2>Inside {product.name}</h2><p>View freely — this is the real {product.name} experience. Creating or account actions prompt you to get the app or join the waitlist.</p>{product.slug === 'everneed' && <p><Link className="btn btn-gold" to="/everneed/app">Open Everneed web portal / Log in</Link></p>}
-          <div className="v4-world-phones"><Phone p={product} big /><div className="try-live">{children}</div></div>
+          <h2>Inside {product.name}</h2><p>{product.slug === 'everneed' ? 'View freely — this is the real Everneed app running in the phone. Creating or account actions prompt you to get the app or join the waitlist.' : 'Real screenshots, exactly as the app looks — swipe through, tap any shot for full view.'}</p>{product.slug === 'everneed' && <p><Link className="btn btn-gold" to="/everneed/app">Open Everneed web portal / Log in</Link></p>}
+          {product.slug === 'everneed'
+            ? <div className="v4-single-phone"><Phone p={product} big /></div>
+            : <ScreenshotCarousel p={product} />}
         </div>
       </section>
 
