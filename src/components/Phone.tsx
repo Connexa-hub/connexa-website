@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../data/products';
 import AppIcon from './AppIcon';
+import Gate from './Gate';
 import everneedShot from '../worlds/everneed/real-home.png';
 import playerShot from '../worlds/player/shot-1.webp';
 
@@ -10,6 +11,7 @@ import playerShot from '../worlds/player/shot-1.webp';
     otherwise faithful screen built from product tokens + real icon. */
 export default function Phone({ p, big = false }: { p: Product; big?: boolean }) {
   const [tab, setTab] = useState(0);
+  const [gate, setGate] = useState(false);
   const startX = useRef<number | null>(null);
   const shot = p.slug === 'everneed' ? everneedShot : p.slug === 'player' ? playerShot : null;
   const tabs = ['Screen', 'Features', 'Get it'];
@@ -25,7 +27,9 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
       }}>
       <div className="v4-notch" />
       <div className="v4-screen" style={{ ['--app' as string]: p.color }}>
-        {tab === 0 && (shot ? (
+        {tab === 0 && (p.slug === 'everneed' ? (
+          <iframe className="v4-live" src="/apps/everneed/index.html" title="Everneed real app preview" loading="lazy" />
+        ) : shot ? (
           <img className="v4-shot" src={shot} alt={`${p.name} — real captured screen`} />
         ) : (
           <div className="v4-app-home">
@@ -56,7 +60,8 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
             {p.download
               ? <a className="v4-install" href={p.download.url}>Install {p.download.version}</a>
               : p.channel.url && <a className="v4-install" href={p.channel.url} target="_blank" rel="noreferrer">Notify me</a>}
-            <Link className="v4-inside" to={`/${p.slug}`}>See inside →</Link>
+            <Link className="v4-inside" to={p.slug === 'everneed' ? '/everneed/app' : `/${p.slug}#inside`}>See inside →</Link>
+            <button className="v4-inside" onClick={() => setGate(true)}>{p.download ? 'Use fully — get the app' : 'Log in / Join waitlist'}</button>
             <span className="v4-honest">{p.download ? 'Direct APK test build — not a store release yet' : 'Pre-launch — join the channel to hear first'}</span>
           </div>
         )}
@@ -67,6 +72,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
             className={tab === i ? 'on' : ''} onClick={() => setTab(i)}>{t}</button>
         ))}
       </div>
+      {gate && <Gate p={p} onClose={() => setGate(false)} />}
     </div>
   );
 }

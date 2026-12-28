@@ -41,9 +41,9 @@ export default function WorldPage({ product, children }: { product: Product; chi
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 12 }}>
+      <section id="inside" className="section" style={{ paddingTop: 12 }}>
         <div className="wrap">
-          <h2>Inside {product.name}</h2>
+          <h2>Inside {product.name}</h2><p>View freely — this is the real {product.name} experience. Creating or account actions prompt you to get the app or join the waitlist.</p>{product.slug === 'everneed' && <p><Link className="btn btn-gold" to="/everneed/app">Open Everneed web portal / Log in</Link></p>}
           <div className="v4-world-phones"><Phone p={product} big /><div className="try-live">{children}</div></div>
         </div>
       </section>
