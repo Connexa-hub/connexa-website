@@ -7,61 +7,62 @@ import everneedShot from '../worlds/everneed/real-home.png';
 import playerShot from '../worlds/player/shot-1.webp';
 
 
-/** Everneed live preview, v11 architecture: the phone screen wrapper is
-    the scroller (classic overflow-y:auto + momentum touch), and the
-    iframe is sized to the app's full content height (same-origin
-    measured). Touch drag therefore scrolls a normal parent-document
-    element — no reliance on iframe-internal scrolling, which stayed
-    static on the owner's Hot 70. No transforms anywhere. The app's
-    fixed header/nav/fab are pinned into the visible window on scroll. */
+/** Everneed live preview, v12: wrapper is the scroller, iframe has a
+    hard 1500px minimum height so the wrapper always has scroll range
+    even before/without height measurement, continuous ResizeObserver +
+    MutationObserver height sync, and NO scroll pinning transforms
+    (v11 pinning + one-shot measure could leave iframe == wrapper height
+    = zero scroll range, static in real browsers). App tab bar is a
+    parent-document sticky bar so tabs stay visible while scrolling. */
 function LiveEverneed() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const [route, setRoute] = useState('home');
   useEffect(() => {
     const wrap = wrapRef.current, frame = frameRef.current;
     if (!wrap || !frame) return;
-    let raf = 0, lastHash = '';
-    const pin = () => {
-      const doc = frame.contentDocument; if (!doc) return;
-      const st = wrap.scrollTop, vh = wrap.clientHeight;
-      const ch = frame.offsetHeight;
-      const top = doc.querySelector<HTMLElement>('header');
-      if (top) top.style.transform = `translateY(${st}px)`;
-      const nav = doc.querySelector<HTMLElement>('nav');
-      if (nav) nav.style.transform = `translate(-50%, ${st + vh - ch}px)`;
-      doc.querySelectorAll<HTMLElement>('#fab,.afab,#netdot').forEach((el) => {
-        el.style.transform = `translateY(${st + vh - ch}px)`;
-      });
-      doc.querySelectorAll<HTMLElement>('#off,#notes').forEach((el) => {
-        el.style.transform = `translateY(${st}px)`;
-      });
-    };
-    const measure = () => {
+    let ro: ResizeObserver | null = null, mo: MutationObserver | null = null, lastHash = '';
+    const sync = () => {
       const doc = frame.contentDocument;
       if (!doc?.body) return;
-      const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
-      if (h > 0 && Math.abs(h - frame.offsetHeight) > 2) frame.style.height = `${h}px`;
+      const h = Math.max(1500, doc.body.scrollHeight, doc.documentElement.scrollHeight,
+        doc.querySelector('main')?.scrollHeight ?? 0);
+      if (Math.abs(h - frame.offsetHeight) > 2) frame.style.height = `${h}px`;
       const hash = frame.contentWindow?.location.hash ?? '';
-      if (lastHash && hash !== lastHash) wrap.scrollTop = 0;
+      if (lastHash && hash !== lastHash) { wrap.scrollTop = 0; setRoute(hash.replace('#/', '') || 'home'); }
       lastHash = hash;
-      pin();
     };
-    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(pin); };
-    wrap.addEventListener('scroll', onScroll, { passive: true });
-    frame.addEventListener('load', measure);
-    const iv = window.setInterval(measure, 600);
-    measure();
-    return () => {
-      wrap.removeEventListener('scroll', onScroll);
-      frame.removeEventListener('load', measure);
-      window.clearInterval(iv); cancelAnimationFrame(raf);
+    const observe = () => {
+      const doc = frame.contentDocument;
+      if (!doc?.body) return;
+      ro?.disconnect(); mo?.disconnect();
+      ro = new ResizeObserver(sync); ro.observe(doc.body); ro.observe(doc.documentElement);
+      mo = new MutationObserver(sync);
+      mo.observe(doc.body, { childList: true, subtree: true, attributes: true });
+      sync();
     };
+    frame.addEventListener('load', observe);
+    const iv = window.setInterval(sync, 500);
+    observe();
+    return () => { frame.removeEventListener('load', observe); window.clearInterval(iv); ro?.disconnect(); mo?.disconnect(); };
   }, []);
+  const go = (r: string) => {
+    const frame = frameRef.current;
+    if (frame?.contentWindow) frame.contentWindow.location.hash = `#/${r}`;
+    setRoute(r);
+    if (wrapRef.current) wrapRef.current.scrollTop = 0;
+  };
   return (
-    <div className="v11-scroll" ref={wrapRef}>
-      <iframe ref={frameRef} className="v11-live"
-        src="/apps/everneed/index.html?v=11#/home" scrolling="yes"
+    <div className="v12-scroll" ref={wrapRef}>
+      <iframe ref={frameRef} className="v12-live"
+        src="/apps/everneed/index.html?v=12#/home" scrolling="yes"
         title="Everneed real app preview" />
+      <div className="v12-tabbar" role="tablist" aria-label="Everneed app tabs">
+        {[['home', 'Home'], ['shop', 'Shop'], ['cart', 'Cart'], ['me', 'Me']].map(([r, label]) => (
+          <button key={r} role="tab" aria-selected={route === r}
+            className={route === r ? 'on' : ''} onClick={() => go(r)}>{label}</button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -132,7 +133,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
       </div>
     </div>
       {p.slug === 'everneed' && (
-        <Link className="v11-open" to="/everneed/app">Open full app — scrolls full-screen →</Link>
+        <Link className="v12-open" to="/everneed/app">Open full app — scrolls full-screen →</Link>
       )}
       <div className="v4-tabs" role="tablist" aria-label={`${p.name} phone tabs`}>
         {tabs.map((t, i) => (
