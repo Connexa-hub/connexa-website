@@ -1,12 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { products, type Product } from '../data/products';
-import everneedShot from '../worlds/everneed/real-home.png';
-import playerShot1 from '../worlds/player/shot-1.webp';
-import playerShot2 from '../worlds/player/shot-2.webp';
-import playerShot3 from '../worlds/player/shot-3.webp';
-import playerShot4 from '../worlds/player/shot-4.webp';
 import CentralIcon from '../components/AppIcon';
+import ScreenshotCarousel from '../components/ScreenshotCarousel';
 import Phone from '../components/Phone';
 
 /**
@@ -17,11 +13,6 @@ import Phone from '../components/Phone';
  * Real logo assets from the product worlds; typographic mark
  * only where no asset is embedded yet.
  */
-
-const shotsBySlug: Record<string, string[]> = {
-  everneed: [everneedShot],
-  player: [playerShot1, playerShot2, playerShot3, playerShot4],
-};
 
 const categoryBySlug: Record<string, string> = {
   everneed: 'Marketplace',
@@ -93,12 +84,12 @@ function AppRow({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }) {
         <p className="ps-short">{p.tagline}</p>
       </div>
       <InstallButton p={p} />
+      <div className="ps-row-shots"><ScreenshotCarousel p={p} compact /></div>
     </article>
   );
 }
 
 function Detail({ p, onClose }: { p: Product; onClose: () => void }) {
-  const shots = shotsBySlug[p.slug] ?? [];
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', esc);
@@ -137,14 +128,7 @@ function Detail({ p, onClose }: { p: Product; onClose: () => void }) {
           <p className="ps-honest">Pre-launch — not live for shopping yet. Join the channel to hear first.</p>
         )}
 
-        <div className="v4-detail-phone"><Phone p={p} /></div>
-        {shots.length > 0 && (
-          <div className="ps-shots">
-            {shots.map((s, i) => (
-              <img key={i} src={s} alt={`${p.name} screenshot ${i + 1}`} loading="lazy" />
-            ))}
-          </div>
-        )}
+        <ScreenshotCarousel p={p} />
 
         <h3 className="ps-h">About this app</h3>
         <p className="ps-about">{p.description}</p>
@@ -234,7 +218,7 @@ export default function Store() {
               <InstallButton p={everneed} big />
             </div>
             <div className="ps-featured-phone">
-              <img src={everneedShot} alt="Everneed app — real captured screen" />
+              <Phone p={everneed} />
             </div>
           </article>
         </section>
