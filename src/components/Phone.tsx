@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../data/products';
 import AppIcon from './AppIcon';
@@ -7,63 +7,18 @@ import everneedShot from '../worlds/everneed/real-home.png';
 import playerShot from '../worlds/player/shot-1.webp';
 
 
-/** Everneed live preview, v12: wrapper is the scroller, iframe has a
-    hard 1500px minimum height so the wrapper always has scroll range
-    even before/without height measurement, continuous ResizeObserver +
-    MutationObserver height sync, and NO scroll pinning transforms
-    (v11 pinning + one-shot measure could leave iframe == wrapper height
-    = zero scroll range, static in real browsers). App tab bar is a
-    parent-document sticky bar so tabs stay visible while scrolling. */
+/** Everneed live preview, v13: ONE nav only — the app's own pill tab
+    bar. Iframe fills the phone screen exactly (inset 0, 100% x 100%),
+    so the app viewport == phone screen: its fixed bottom pill nav and
+    sticky header stay pinned inside the frame while app content
+    scrolls between them. No parent tab bar (v12 duplicate removed),
+    no wrapper scroller, no height measurement. Internal scroll relies
+    on the bundle overflow-x:clip fix (v12 css). */
 function LiveEverneed() {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const frameRef = useRef<HTMLIFrameElement>(null);
-  const [route, setRoute] = useState('home');
-  useEffect(() => {
-    const wrap = wrapRef.current, frame = frameRef.current;
-    if (!wrap || !frame) return;
-    let ro: ResizeObserver | null = null, mo: MutationObserver | null = null, lastHash = '';
-    const sync = () => {
-      const doc = frame.contentDocument;
-      if (!doc?.body) return;
-      const h = Math.max(1500, doc.body.scrollHeight, doc.documentElement.scrollHeight,
-        doc.querySelector('main')?.scrollHeight ?? 0);
-      if (Math.abs(h - frame.offsetHeight) > 2) frame.style.height = `${h}px`;
-      const hash = frame.contentWindow?.location.hash ?? '';
-      if (lastHash && hash !== lastHash) { wrap.scrollTop = 0; setRoute(hash.replace('#/', '') || 'home'); }
-      lastHash = hash;
-    };
-    const observe = () => {
-      const doc = frame.contentDocument;
-      if (!doc?.body) return;
-      ro?.disconnect(); mo?.disconnect();
-      ro = new ResizeObserver(sync); ro.observe(doc.body); ro.observe(doc.documentElement);
-      mo = new MutationObserver(sync);
-      mo.observe(doc.body, { childList: true, subtree: true, attributes: true });
-      sync();
-    };
-    frame.addEventListener('load', observe);
-    const iv = window.setInterval(sync, 500);
-    observe();
-    return () => { frame.removeEventListener('load', observe); window.clearInterval(iv); ro?.disconnect(); mo?.disconnect(); };
-  }, []);
-  const go = (r: string) => {
-    const frame = frameRef.current;
-    if (frame?.contentWindow) frame.contentWindow.location.hash = `#/${r}`;
-    setRoute(r);
-    if (wrapRef.current) wrapRef.current.scrollTop = 0;
-  };
   return (
-    <div className="v12-scroll" ref={wrapRef}>
-      <iframe ref={frameRef} className="v12-live"
-        src="/apps/everneed/index.html?v=12#/home" scrolling="yes"
-        title="Everneed real app preview" />
-      <div className="v12-tabbar" role="tablist" aria-label="Everneed app tabs">
-        {[['home', 'Home'], ['shop', 'Shop'], ['cart', 'Cart'], ['me', 'Me']].map(([r, label]) => (
-          <button key={r} role="tab" aria-selected={route === r}
-            className={route === r ? 'on' : ''} onClick={() => go(r)}>{label}</button>
-        ))}
-      </div>
-    </div>
+    <iframe className="v13-live"
+      src="/apps/everneed/index.html?v=13#/home" scrolling="yes"
+      title="Everneed real app preview" />
   );
 }
 
@@ -133,7 +88,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
       </div>
     </div>
       {p.slug === 'everneed' && (
-        <Link className="v12-open" to="/everneed/app">Open full app — scrolls full-screen →</Link>
+        <Link className="v13-open" to="/everneed/app">Open full app — scrolls full-screen →</Link>
       )}
       <div className="v4-tabs" role="tablist" aria-label={`${p.name} phone tabs`}>
         {tabs.map((t, i) => (
