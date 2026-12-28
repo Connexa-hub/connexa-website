@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../data/products';
 import ShareBar from './ShareBar';
+import AppIcon from './AppIcon';
+import Phone from './Phone';
 
 /**
  * Fixed pattern for every product world:
@@ -17,7 +19,7 @@ export default function WorldPage({ product, children }: { product: Product; chi
         <div className="world-glow" style={{ background: product.color }} />
         <div className="wrap" style={{ position: 'relative' }}>
           <p className="eyebrow">Connexa Universe · {product.audience}</p>
-          <h1>{product.name}</h1>
+          <div className="v4-world-head"><AppIcon p={product} size={92} /><h1>{product.name}</h1></div>
           <p style={{ fontSize: '1.25rem', color: 'var(--cream)' }}>{product.tagline}</p>
           <span className={`badge ${product.status === 'active' ? 'badge-active' : 'badge-reviving'}`}>
             {product.live
@@ -42,7 +44,7 @@ export default function WorldPage({ product, children }: { product: Product; chi
       <section className="section" style={{ paddingTop: 12 }}>
         <div className="wrap">
           <h2>Inside {product.name}</h2>
-          <div className="try-live">{children}</div>
+          <div className="v4-world-phones"><Phone p={product} big /><div className="try-live">{children}</div></div>
         </div>
       </section>
 
