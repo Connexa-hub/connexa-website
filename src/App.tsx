@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Founder from './pages/Founder';
 import Join from './pages/Join';
+import Store from './pages/Store';
 import EverneedWorld from './worlds/everneed';
 import UngridWorld from './worlds/ungrid';
 import BoqquoteWorld from './worlds/boqquote';
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/add-is" element={<AddIsWorld />} />
         <Route path="/unipay" element={<UnipayWorld />} />
         <Route path="/simgateway" element={<SimGatewayWorld />} />
+        <Route path="/store" element={<Store />} />
         <Route path="/founder" element={<Founder />} />
         <Route path="/join" element={<Join />} />
         <Route path="*" element={<Navigate to="/" replace />} />
