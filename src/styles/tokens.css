@@ -1,0 +1,13 @@
+:root {
+  --ink: #04150f;
+  --deep: #06231a;
+  --deep-2: #0a2e22;
+  --cream: #f4ead5;
+  --cream-dim: #cfc3a8;
+  --gold: #d4a94e;
+  --gold-soft: #e8c87e;
+  --line: rgba(244, 234, 213, 0.16);
+  --radius: 20px;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

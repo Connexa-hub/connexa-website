@@ -4,10 +4,10 @@ import type { Product } from '../data/products';
 import ShareBar from './ShareBar';
 
 /**
- * FIXED PATTERN for every product world:
- * Hero → Try it live (simulation, no download) → What it does →
- * Status → Join that product's own channel → Share.
- * Each world supplies only its simulation as children.
+ * Fixed pattern for every product world:
+ * Hero → Inside the product (faithful screens) → What it does →
+ * Status + download → Join that product's own channel → Share.
+ * Each world supplies only its screens as children.
  */
 export default function WorldPage({ product, children }: { product: Product; children: ReactNode }) {
   const { channel } = product;
@@ -17,18 +17,31 @@ export default function WorldPage({ product, children }: { product: Product; chi
         <div className="world-glow" style={{ background: product.color }} />
         <div className="wrap" style={{ position: 'relative' }}>
           <p className="eyebrow">Connexa Universe · {product.audience}</p>
-          <h1>{product.glyph} {product.name}</h1>
+          <h1>{product.name}</h1>
           <p style={{ fontSize: '1.25rem', color: 'var(--cream)' }}>{product.tagline}</p>
           <span className={`badge ${product.status === 'active' ? 'badge-active' : 'badge-reviving'}`}>
-            {product.live ? 'Live' : product.status === 'active' ? 'Building now · coming soon' : 'Reviving soon'}
+            {product.live
+              ? 'Live'
+              : product.status === 'active'
+                ? 'Building now · coming soon — not live yet'
+                : 'Reviving soon — not live yet'}
           </span>
+          {product.download && (
+            <div className="download-row">
+              <a className="btn btn-gold" href={product.download.url}>
+                Download test build {product.download.version} (APK)
+              </a>
+              <span style={{ fontSize: '0.88rem', color: 'var(--cream-dim)' }}>
+                Android test build, direct download. Not a store release yet.
+              </span>
+            </div>
+          )}
         </div>
       </section>
 
       <section className="section" style={{ paddingTop: 12 }}>
         <div className="wrap">
-          <h2>Try it live — no download</h2>
-          <p>A playable glimpse of how {product.name} will feel. This is a simulation, not the released product.</p>
+          <h2>Inside {product.name}</h2>
           <div className="try-live">{children}</div>
         </div>
       </section>
@@ -42,6 +55,12 @@ export default function WorldPage({ product, children }: { product: Product; chi
           </ul>
           {product.repo && (
             <p><a href={product.repo} target="_blank" rel="noreferrer">View on GitHub ↗</a></p>
+          )}
+          {product.syncNote && (
+            <div className="sync-note">
+              <p className="eyebrow">Staying in sync</p>
+              <p style={{ margin: 0 }}>{product.syncNote}</p>
+            </div>
           )}
         </div>
       </section>

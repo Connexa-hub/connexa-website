@@ -1,11 +1,13 @@
 /**
  * SINGLE SOURCE OF TRUTH for every Connexa product world.
- * Edit names, copy, status, colours and channel links HERE only.
- * Nav, Universe orbit, world pages, Join page and footer all read from this file.
+ * Edit names, copy, status, colours, channel links and download links
+ * HERE only. Nav, Universe orbit, world pages, Join page and footer all
+ * read from this file.
  *
- * Status honesty rule: 'active' = being built now, 'reviving' = earlier repo,
- * work restarting soon. Nothing here claims a product is live for public use
- * unless `live: true` is set after a real launch.
+ * Status honesty rule: 'active' = being built now, 'reviving' = earlier
+ * product, work restarting soon. Nothing here claims a product is live
+ * for public use unless `live: true` is set after a real launch. Test
+ * builds are labelled as test builds, never as store releases.
  */
 
 export type ProductStatus = 'active' | 'reviving';
@@ -13,9 +15,16 @@ export type ProductStatus = 'active' | 'reviving';
 export interface Channel {
   /** Display name, e.g. "Everneed WhatsApp Channel" */
   label: string;
-  /** Real URL, or null while the channel does not exist yet (placeholder). */
+  /** Real URL, or null while the channel does not exist yet. */
   url: string | null;
   audience: string;
+}
+
+export interface Download {
+  /** Test-build version label, e.g. "v0.71.0". */
+  version: string;
+  /** Direct APK download URL from the product's public release. */
+  url: string;
 }
 
 export interface Product {
@@ -26,108 +35,190 @@ export interface Product {
   status: ProductStatus;
   live: boolean;
   audience: string;
-  /** World accent colour (hex). Drives planet, hero glow and buttons. */
+  /** World accent colour (hex), from the product's own design tokens. */
   color: string;
-  /** Short glyph shown on the planet / cards. */
+  /** Short typographic mark shown on the planet / cards. */
   glyph: string;
   features: string[];
   channel: Channel;
   repo: string | null; // public GitHub repo URL or null if private/none
+  download?: Download;
+  /** How this section is refreshed when the product changes. */
+  syncNote?: string;
 }
 
 export const EVERNEED_WHATSAPP =
   'https://whatsapp.com/channel/0029Vb9dKzi2f3EJIxJYGv3y';
 
+const CONNEXA_WHATSAPP =
+  'https://whatsapp.com/channel/0029VbFIXQXCHDysqEkYfk3m';
+
 export const products: Product[] = [
   {
-    slug: 'everneed',
-    name: 'Everneed',
-    tagline: 'Everything you need, delivered 🌍',
+    slug: 'buildora',
+    name: 'Buildora',
+    tagline: 'Watch it rise. Trust every stage.',
     description:
-      'Flagship multivendor marketplace where independent sellers run their own storefronts and shoppers buy without stress. Global scope, coming soon — not live for shopping yet.',
+      'Construction and architecture workspace: plan creator with real blockwork and quantities, live project workspaces with site reports, role feeds for engineers, architects and trades, and milestone approvals the client can actually see.',
     status: 'active',
     live: false,
-    audience: 'Independent sellers & shoppers',
-    color: '#1d7a4f',
-    glyph: '🛍️',
-    features: ['Seller storefronts', 'Shopper app + web portal', 'Admin console', 'Trust & payments built in'],
-    channel: { label: 'Everneed WhatsApp Channel', url: EVERNEED_WHATSAPP, audience: 'Sellers & shoppers' },
-    repo: 'https://github.com/Connexa-hub/Everneed',
+    audience: 'Builders, architects, engineers & clients',
+    color: '#14213d',
+    glyph: 'B',
+    features: [
+      'Plan creator — 2D and 3D, foundation first',
+      'Blockwork courses driving live quantities and BOQ',
+      'Site reports, annotated feeds and stage approvals',
+      'Buildora assistant, inside the product',
+      'Hiring search across construction trades',
+    ],
+    channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Builders & early users' },
+    repo: 'https://github.com/Connexa-hub/Buildora-downloads',
+    download: {
+      version: 'v0.71.0',
+      url: 'https://github.com/Connexa-hub/Buildora-downloads/releases/download/v0.71.0/buildora-test-v0.71.0.apk',
+    },
+    syncNote:
+      'This section is refreshed from the Buildora repository at every release: screens and tokens follow the locked warm-ivory, navy and amber-orange design, and the download link moves to the newest verified test build.',
+  },
+  {
+    slug: 'boqquote',
+    name: 'BOQQuote',
+    tagline: 'Measure it. Price it. Get paid.',
+    description:
+      'Offline estimates, bills of quantities, invoices, tasks and reminders for builders, traders and everyday life. Midnight-and-lime identity with a living-sky header, structured capture, and prices that are never invented.',
+    status: 'active',
+    live: false,
+    audience: 'Builders, estimators, trades & everyday life',
+    color: '#b6f34c',
+    glyph: 'Q',
+    features: [
+      'Offline BOQ, estimates and invoices',
+      'Living-sky header, day and night',
+      'Structured capture — documents, lists, recipes',
+      'Tasks, reminders and buy lists',
+      'BOQQuote assistant, inside the product',
+    ],
+    channel: { label: 'BOQQuote WhatsApp Channel', url: 'https://whatsapp.com/channel/0029Vb9bVdP65yD4mBuDQJ2H', audience: 'Builders & estimators' },
+    repo: 'https://github.com/Connexa-hub/BOQQuote',
+    download: {
+      version: 'v0.7.7',
+      url: 'https://github.com/Connexa-hub/BOQQuote/releases/download/v0.7.7/BOQQuote-v0.7.7.apk',
+    },
+    syncNote:
+      'This section is refreshed from the BOQQuote repository at every release: midnight-and-lime tokens and the living-sky header stay exact, and the download link moves to the newest verified test build.',
   },
   {
     slug: 'ungrid',
     name: 'UNGRID',
     tagline: 'Your phone. Your form.',
     description:
-      'Universal freeform Android launcher. Everything editable, easy for everybody first, pro mode inside. No grid unless you want one.',
+      'Free-form Android launcher in the Porcelain Arc identity. Everything editable — overlap, rotation, widgets from any app, alphabet knob, adaptive drawer — easy for everybody first, pro studio inside. No grid unless you want one.',
     status: 'active',
     live: false,
     audience: 'Everyday phone users & customisers',
-    color: '#a8e10c',
-    glyph: '🌀',
-    features: ['Freeform home canvas', 'Half-disc knob', 'Live-activity island', 'Shareable styles'],
+    color: '#07201e',
+    glyph: '◎',
+    features: [
+      'Free-form home canvas — overlap and rotate anything',
+      'Widgets from every app, placed by hand',
+      'Alphabet knob and adaptive bottom-sheet drawer',
+      'Search pill with universal search',
+    ],
     channel: { label: 'UNGRID WhatsApp Channel', url: 'https://whatsapp.com/channel/0029Vb9Ztwq545upetgEp42r', audience: 'Launcher users & testers' },
     repo: 'https://github.com/Connexa-hub/Ungrid-downloads',
-  },
-  {
-    slug: 'boqquote',
-    name: 'BOQQuote',
-    tagline: 'Estimates without the stress',
-    description:
-      'Offline estimate, bill of quantities, invoice, tasks and reminders for builders and everyday life. Works without internet.',
-    status: 'active',
-    live: false,
-    audience: 'Builders, estimators & tradespeople',
-    color: '#d4a94e',
-    glyph: '🧱',
-    features: ['Offline BOQ & estimates', 'Invoices', 'Tasks & reminders', 'APK releases'],
-    channel: { label: 'BOQQuote WhatsApp Channel', url: 'https://whatsapp.com/channel/0029Vb9bVdP65yD4mBuDQJ2H', audience: 'Builders & estimators' },
-    repo: 'https://github.com/Connexa-hub/BOQQuote',
-  },
-  {
-    slug: 'player',
-    name: 'Player · Lucent',
-    tagline: 'A cinema in your pocket',
-    description:
-      'Android video player for phone and TV with equalizer and wide format support, built on Media3.',
-    status: 'active',
-    live: false,
-    audience: 'Movie & video lovers',
-    color: '#7c5cff',
-    glyph: '🎬',
-    features: ['Phone + Android TV', 'Equalizer', 'Wide format support', 'Media3 engine'],
-    channel: { label: 'Connexa Hub WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbFIXQXCHDysqEkYfk3m', audience: 'Builders & early users' },
-    repo: 'https://github.com/Connexa-hub/Player',
-  },
-  {
-    slug: 'omni',
-    name: 'Omni',
-    tagline: 'Agents that build with you',
-    description:
-      'Autonomous multi-agent AI coding workspace (OmniBrain) — specialist agents plan, generate and review together. Earlier versions reviving soon.',
-    status: 'reviving',
-    live: false,
-    audience: 'Builders & developers',
-    color: '#2bb3c0',
-    glyph: '🧠',
-    features: ['Multi-agent workspace', 'OmniBrain core', 'Plan → generate → review', 'Enterprise-style flow'],
-    channel: { label: 'Connexa Hub WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbFIXQXCHDysqEkYfk3m', audience: 'Builders & partners' },
-    repo: 'https://github.com/Connexa-hub/Omniv2',
+    download: {
+      version: 'v0.12.1-stage3',
+      url: 'https://github.com/Connexa-hub/Ungrid-downloads/releases/download/v0.12.1-stage3/Ungrid-v0.12.1-stage3.apk',
+    },
+    syncNote:
+      'This section is refreshed from the UNGRID repository at every stage release: Porcelain Arc tokens (porcelain, petrol, tangerine, mint, gold) and home behaviour stay exact, and the download link moves to the newest verified test build.',
   },
   {
     slug: 'cairn',
     name: 'Cairn',
     tagline: 'Your phone book, supercharged',
     description:
-      'Private, offline-first encrypted archive of contacts and call history on your own device, with optional zero-knowledge backup. No ads, no analytics.',
-    status: 'reviving',
+      'Private, offline-first archive of contacts and call history on your own device: grouped recents with repeat counts, directions never mixed, day-to-year insights, and optional encrypted backup. No ads, no analytics.',
+    status: 'active',
     live: false,
     audience: 'Privacy-first phone users',
-    color: '#8a6d4b',
-    glyph: '🔐',
-    features: ['Encrypted on-device archive', 'Offline-first', 'Zero-knowledge backup option', 'No ads / no tracking'],
-    channel: { label: 'Connexa Hub WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbFIXQXCHDysqEkYfk3m', audience: 'Early users' },
+    color: '#00d632',
+    glyph: 'C',
+    features: [
+      'Grouped recents — repeats counted, directions separate',
+      'Offline-first, encrypted on-device archive',
+      'Archive insights by day, week, month and year',
+      'No ads, no tracking',
+    ],
+    channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Early users' },
     repo: 'https://github.com/Connexa-hub/Cairn',
+    download: {
+      version: 'v1.6.0',
+      url: 'https://github.com/Connexa-hub/Cairn/releases/download/v1.6.0/cairn-test-v1.6.0.apk',
+    },
+    syncNote:
+      'This section is refreshed from the Cairn repository at every release: pill-tab recents design and the bold C mark stay exact, and the download link moves to the newest verified test build.',
+  },
+  {
+    slug: 'player',
+    name: 'Player · Lucent',
+    tagline: 'A cinema in your pocket',
+    description:
+      'Android video player for phone and TV, built on Media3: wide format support, equalizer, subtitles, mini-player and picture-in-picture, with a seekbar at the true bottom and controls that answer on the first tap.',
+    status: 'active',
+    live: false,
+    audience: 'Movie & video lovers',
+    color: '#8b6cff',
+    glyph: '▶',
+    features: [
+      'Phone and Android TV',
+      'Equalizer and wide format support',
+      'Subtitles, mini-player and picture-in-picture',
+      'Media3 engine',
+    ],
+    channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Builders & early users' },
+    repo: 'https://github.com/Connexa-hub/Player',
+    download: {
+      version: 'v0.203',
+      url: 'https://github.com/Connexa-hub/Player/releases/download/v0.203/Lucent-v0.203.apk',
+    },
+    syncNote:
+      'This section is refreshed from the Player repository at every release: cinema-dark tokens and player layout stay exact, and the download link moves to the newest verified test build.',
+  },
+  {
+    slug: 'everneed',
+    name: 'Everneed',
+    tagline: 'Everything you need, delivered',
+    description:
+      'Flagship multivendor marketplace where independent sellers run their own storefronts and shoppers buy without stress. Global scope, coming soon — not live for shopping yet.',
+    status: 'active',
+    live: false,
+    audience: 'Independent sellers & shoppers',
+    color: '#1d7a4f',
+    glyph: 'E',
+    features: ['Seller storefronts', 'Shopper app + web portal', 'Admin console', 'Trust & payments built in'],
+    channel: { label: 'Everneed WhatsApp Channel', url: EVERNEED_WHATSAPP, audience: 'Sellers & shoppers' },
+    repo: 'https://github.com/Connexa-hub/Everneed',
+    syncNote:
+      'The real Everneed screens are prepared from the Everneed repository and will replace this shell section exactly as they look in the product.',
+  },
+  {
+    slug: 'omni',
+    name: 'Omni',
+    tagline: 'Agents that build with you',
+    description:
+      'Multi-agent coding workspace — specialist agents plan, generate and review together. Earlier versions reviving soon.',
+    status: 'reviving',
+    live: false,
+    audience: 'Builders & developers',
+    color: '#2bb3c0',
+    glyph: 'O',
+    features: ['Multi-agent workspace', 'Plan, generate, review', 'Enterprise-style flow'],
+    channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Builders & partners' },
+    repo: 'https://github.com/Connexa-hub/Omniv2',
+    syncNote:
+      'The real Omni screens are prepared from the Omni repository and will replace this shell section exactly as they look in the product.',
   },
   {
     slug: 'addis',
@@ -139,10 +230,12 @@ export const products: Product[] = [
     live: false,
     audience: 'Everyday banking users',
     color: '#2563eb',
-    glyph: '🏦',
+    glyph: 'A',
     features: ['Wallet & transfers', 'VTU services', 'QR payments', 'Admin panel'],
-    channel: { label: 'Connexa Hub WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbFIXQXCHDysqEkYfk3m', audience: 'Early users' },
+    channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Early users' },
     repo: 'https://github.com/Connexa-hub/Addis-mobile',
+    syncNote:
+      'The real Addis screens are prepared from the Addis-mobile repository and will replace this shell section exactly as they look in the product.',
   },
   {
     slug: 'add-is',
@@ -154,10 +247,12 @@ export const products: Product[] = [
     live: false,
     audience: 'Anyone paying bills',
     color: '#e0651f',
-    glyph: '⚡',
+    glyph: '+',
     features: ['Airtime & data', 'TV & electricity', 'Wallet', 'KYC-ready'],
-    channel: { label: 'Connexa Hub WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbFIXQXCHDysqEkYfk3m', audience: 'Early users' },
+    channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Early users' },
     repo: 'https://github.com/Connexa-hub/Add-is',
+    syncNote:
+      'The real Add-is screens are prepared from the Add-is repository and will replace this shell section exactly as they look in the product.',
   },
   {
     slug: 'unipay',
@@ -169,10 +264,12 @@ export const products: Product[] = [
     live: false,
     audience: 'Developers & businesses',
     color: '#c0267a',
-    glyph: '💳',
+    glyph: 'U',
     features: ['Unified provider interface', 'TypeScript packages', 'Developer-first'],
-    channel: { label: 'Connexa Hub WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbFIXQXCHDysqEkYfk3m', audience: 'Developers' },
+    channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Developers' },
     repo: 'https://github.com/Connexa-hub/Unipay',
+    syncNote:
+      'The real Unipay screens are prepared from the Unipay repository and will replace this shell section exactly as they look in the product.',
   },
   {
     slug: 'simgateway',
@@ -184,10 +281,12 @@ export const products: Product[] = [
     live: false,
     audience: 'Power users & small teams',
     color: '#0e7490',
-    glyph: '📡',
+    glyph: 'S',
     features: ['Phone-as-gateway', 'Call bridging', 'Android native'],
-    channel: { label: 'Connexa Hub WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbFIXQXCHDysqEkYfk3m', audience: 'Early users' },
+    channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Early users' },
     repo: 'https://github.com/Connexa-hub/SimGateway',
+    syncNote:
+      'The real SimGateway screens are prepared from the SimGateway repository and will replace this shell section exactly as they look in the product.',
   },
 ];
 
@@ -197,7 +296,7 @@ export const productBySlug = (slug: string): Product | undefined =>
 /** Mother-brand identity — investors, partners, builders. */
 export const connexaChannel: Channel = {
   label: 'Connexa Hub Channel',
-  url: 'https://whatsapp.com/channel/0029VbFIXQXCHDysqEkYfk3m',
+  url: CONNEXA_WHATSAPP,
   audience: 'Investors, partners & builders',
 };
 
