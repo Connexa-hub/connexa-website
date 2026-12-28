@@ -89,7 +89,7 @@ nav{background:var(--glass)}
 /* Approved mix (2026-12-20): Deals First + Stores Near You on Home, object onboarding.
    Additive layer only — header, detailed search, banner carousel, chips, feed and tabs keep
    their existing markup and styling. Tokens only, per the design-system check. */
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:clip;overflow-y:visible;max-width:100%;touch-action:pan-y}main{touch-action:pan-y}
 main{min-width:0}
 nav{max-width:calc(100vw - 24px)}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
