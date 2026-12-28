@@ -11,6 +11,7 @@ export default function Layout() {
             {products.slice(0, 4).map((p) => (
               <NavLink key={p.slug} to={`/${p.slug}`}>{p.name}</NavLink>
             ))}
+            <NavLink to="/store">Store</NavLink>
             <NavLink to="/founder">Founder</NavLink>
             <NavLink to="/join">Join</NavLink>
           </nav>
@@ -23,6 +24,7 @@ export default function Layout() {
         <div className="wrap">
           <p className="eyebrow">One identity · many worlds</p>
           <div className="footer-links">
+            <Link to="/store">Connexa Store</Link>
             {products.map((p) => (
               <Link key={p.slug} to={`/${p.slug}`}>{p.name}</Link>
             ))}
