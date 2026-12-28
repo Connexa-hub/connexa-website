@@ -431,3 +431,14 @@ img,iframe,video{max-width:100%}
  .v4-live{transform:none}
 }
 .v4-phone{max-height:none}
+
+/* v11: wrapper-is-scroller architecture — classic momentum scroll,
+   iframe at full content height, zero transforms, no parent traps */
+html,body{touch-action:auto;overscroll-behavior:auto}
+.phone-wrap{width:min(370px,94vw);perspective:none}
+.v4-phone,.v4-phone:hover{transform:none!important;aspect-ratio:auto;height:min(76dvh,740px);max-height:none}
+.v11-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;background:#faf6ee;border-radius:42px}
+.v11-scroll::-webkit-scrollbar{display:none}
+.v11-live{position:static;width:100%;min-height:100%;border:0;display:block;touch-action:pan-y}
+.v11-open{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:15px 20px;border-radius:999px;background:#0f6b4f;color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 14px 30px rgba(15,107,79,.4)}
+.v11-open:active{transform:scale(.98)}
