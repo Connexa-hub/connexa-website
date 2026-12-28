@@ -11,3 +11,8 @@
   --font-display: Georgia, 'Times New Roman', serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
+@font-face{font-family:Fraunces;src:url(../assets/fonts/fraunces-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Bricolage;src:url(../assets/fonts/bricolage-grotesque-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Figtree;src:url(../assets/fonts/figtree-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Figtree;src:url(../assets/fonts/figtree-latin-600-normal.woff2);font-weight:600}
+:root{--ink:#07120e;--deep:#0b3d2e;--deep-2:#0a2e22;--cream:#faf6ee;--cream-dim:#cfe0d4;--gold:#e3b93e;--gold-soft:#f0d27a;--line:rgba(250,246,238,.14);--font-display:Fraunces,Georgia,serif;--font-body:Figtree,system-ui,sans-serif}
