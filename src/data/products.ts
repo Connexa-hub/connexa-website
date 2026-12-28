@@ -152,13 +152,13 @@ export const products: Product[] = [
       'No ads, no tracking',
     ],
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Early users' },
-    repo: 'https://github.com/Connexa-hub/Cairn',
+    repo: 'https://github.com/Connexa-hub/Cairn-downloads',
     download: {
       version: 'v1.6.0',
-      url: 'https://github.com/Connexa-hub/Cairn/releases/download/v1.6.0/cairn-test-v1.6.0.apk',
+      url: 'https://github.com/Connexa-hub/Cairn-downloads/releases/download/v1.6.0/cairn-test-v1.6.0.apk',
     },
     syncNote:
-      'This section is refreshed from the Cairn repository at every release: pill-tab recents design and the bold C mark stay exact, and the download link moves to the newest verified test build.',
+      'This section is refreshed from the Cairn downloads repository at every release: pill-tab recents design and the bold C mark stay exact, and the download link moves to the newest verified test build.',
   },
   {
     slug: 'player',
@@ -178,13 +178,13 @@ export const products: Product[] = [
       'Media3 engine',
     ],
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Builders & early users' },
-    repo: 'https://github.com/Connexa-hub/Player',
+    repo: 'https://github.com/Connexa-hub/Lucent-downloads',
     download: {
       version: 'v0.203',
-      url: 'https://github.com/Connexa-hub/Player/releases/download/v0.203/Lucent-v0.203.apk',
+      url: 'https://github.com/Connexa-hub/Lucent-downloads/releases/download/v0.203/Lucent-v0.203.apk',
     },
     syncNote:
-      'This section is refreshed from the Player repository at every release: cinema-dark tokens and player layout stay exact, and the download link moves to the newest verified test build.',
+      'This section is refreshed from the Lucent downloads repository at every release: cinema-dark tokens and player layout stay exact, and the download link moves to the newest verified test build.',
   },
   {
     slug: 'everneed',
