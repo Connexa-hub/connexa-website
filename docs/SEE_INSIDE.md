@@ -12,9 +12,10 @@ One clean app page only — no second screen/section below any app page.
 - Screenshots come from real emulator runs / real app renders, committed
   in `src/data/shots.ts`. No fake previews: an app with no clean capture
   yet shows the honest "screenshots coming" card until its real shots land.
-  Current: BOQQuote and UNGRID real shots in; Lucent real shots already
-  in its world; Buildora and Cairn captures still to land (emulator frames
-  on hand showed system dialogs, so they were not used).
+  Current: Buildora, BOQQuote, UNGRID and Cairn real shots in (Buildora
+  and Cairn are real self-test renders with demo data; emulator frames
+  showing system dialogs were not used); Lucent real shots already in
+  its world.
 - Install links are the verified direct APK releases in
   `src/data/products.ts` and move at every release, checking Issue #1
   comments first.
