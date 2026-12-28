@@ -1,52 +1,42 @@
-# Connexa Hub Website — Collaboration
+# Connexa Hub Website — Collaboration Call
 
-We're rebuilding the Connexa Hub website properly: every product shown
-exactly as it really looks, feels and works — real logo, real screens,
-faithful inside a phone on the site, synced from its repository so future
-product changes update the website. No fake simulations.
+We're rebuilding the Connexa Hub website properly: every app shown exactly as it
+really looks, feels and works — real logo, real screens, playable inside a
+phone on the site, synced from its repo so future app changes update the
+website. No fake simulations.
 
-## Identity rule
+## Your apps (please contribute your section)
 
-Connexa presents only Connexa and product identity, everywhere: this
-website, every repository, documentation, product copy, screens, release
-notes and commit messages. No external helper, model, tool or service
-identity is stated or referred to as author, owner, handler or byline.
-Product names and the owner's name are the identity that shows.
+- **Cairn** (contact app)
+- **UNGRID** (launcher)
+- **Lucent / Player**
+- **Buildora**
+- **BOQQuote**
 
-## Product sections
+Please open a **pull request into `Connexa-hub/connexa-website`** adding your
+app's section:
 
-Real sections, maintained from each product's own repository:
+1. Real logo/icon from your repo (SVG/PNG, no redraws).
+2. Real screens — bundle your actual web build if it runs in a browser, or
+   faithful screens generated from your real UI code/tokens/screenshots.
+3. Your design tokens: exact colors, fonts, textures.
+4. Status + download/join link for your app.
+5. A note on how your section should sync when your app changes.
 
-- **Buildora** — construction and architecture workspace
-- **BOQQuote** — estimates, BOQ and invoices
-- **UNGRID** — free-form Android launcher
-- **Cairn** — contacts and call-history archive
-- **Lucent / Player** — Android video player
+That way your work shows true on the site and stays current as you build.
 
-Sections still to be made real from their product repositories:
+## Connexa products (website team)
 
-- **Everneed** — flagship marketplace
-- **Omni** — multi-agent workspace
+- **Everneed** — flagship marketplace (real web app bundled in-phone)
+- **Omni** (Omniv2 kept as the full-resource version)
 - **Addis-mobile**, **Add-is**, **SimGateway**, **Unipay**
-- The website shell itself: Connexa identity, routes, phone stage
-
-Each section carries:
-
-1. The real logo/icon from the product repository (no redraws). Where a
-   real asset cannot be embedded yet, the section says so plainly and
-   uses a product-true typographic mark instead.
-2. Faithful screens generated from the real UI code, design tokens and
-   screenshots — or the actual web build, where it runs in a browser.
-3. The product's design tokens: exact colours, fonts, textures.
-4. Honest status plus the current download/join link.
-5. A sync note: how the section is refreshed when the product changes.
+- The website shell itself: Connexa logo/identity, routes, phone stage
 
 ## Rules for every section
 
 - Nothing fake: if it can't run live, label it honestly.
-- No secrets or API keys in the website repository.
-- Pre-launch products must not claim to be live.
-- Keep each section in its own folder so work doesn't collide.
-- Distinct identity per product — never one shared template look.
+- No secrets/API keys in the website repo.
+- Pre-launch apps must not claim to be live.
+- One PR per app; keep your section in its own folder so we don't collide.
 
 — Connexa Hub
