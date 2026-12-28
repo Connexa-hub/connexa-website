@@ -7,30 +7,61 @@ import everneedShot from '../worlds/everneed/real-home.png';
 import playerShot from '../worlds/player/shot-1.webp';
 
 
-/** Everneed live preview rendered at the app's true 390px viewport,
-    then scaled down to fit the phone screen — layout/text never squeeze. */
-function ScaledEverneed() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ scale: 0.82, w: 390, h: 844 });
+/** Everneed live preview, v11 architecture: the phone screen wrapper is
+    the scroller (classic overflow-y:auto + momentum touch), and the
+    iframe is sized to the app's full content height (same-origin
+    measured). Touch drag therefore scrolls a normal parent-document
+    element — no reliance on iframe-internal scrolling, which stayed
+    static on the owner's Hot 70. No transforms anywhere. The app's
+    fixed header/nav/fab are pinned into the visible window on scroll. */
+function LiveEverneed() {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const fit = () => {
-      const w = el.clientWidth, h = el.clientHeight;
-      if (w <= 0 || h <= 0) return;
-      // Mobile: NO transform on the iframe (Android touch-scroll breaks
-      // inside transformed iframes) — phone widens, app runs 1:1.
-      if (window.innerWidth <= 820) setBox({ scale: 1, w, h });
-      else setBox({ scale: w / 390, w: 390, h: Math.round(h / (w / 390)) });
+    const wrap = wrapRef.current, frame = frameRef.current;
+    if (!wrap || !frame) return;
+    let raf = 0, lastHash = '';
+    const pin = () => {
+      const doc = frame.contentDocument; if (!doc) return;
+      const st = wrap.scrollTop, vh = wrap.clientHeight;
+      const ch = frame.offsetHeight;
+      const top = doc.querySelector<HTMLElement>('header');
+      if (top) top.style.transform = `translateY(${st}px)`;
+      const nav = doc.querySelector<HTMLElement>('nav');
+      if (nav) nav.style.transform = `translate(-50%, ${st + vh - ch}px)`;
+      doc.querySelectorAll<HTMLElement>('#fab,.afab,#netdot').forEach((el) => {
+        el.style.transform = `translateY(${st + vh - ch}px)`;
+      });
+      doc.querySelectorAll<HTMLElement>('#off,#notes').forEach((el) => {
+        el.style.transform = `translateY(${st}px)`;
+      });
     };
-    fit();
-    const ro = new ResizeObserver(fit); ro.observe(el);
-    return () => ro.disconnect();
+    const measure = () => {
+      const doc = frame.contentDocument;
+      if (!doc?.body) return;
+      const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 0 && Math.abs(h - frame.offsetHeight) > 2) frame.style.height = `${h}px`;
+      const hash = frame.contentWindow?.location.hash ?? '';
+      if (lastHash && hash !== lastHash) wrap.scrollTop = 0;
+      lastHash = hash;
+      pin();
+    };
+    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(pin); };
+    wrap.addEventListener('scroll', onScroll, { passive: true });
+    frame.addEventListener('load', measure);
+    const iv = window.setInterval(measure, 600);
+    measure();
+    return () => {
+      wrap.removeEventListener('scroll', onScroll);
+      frame.removeEventListener('load', measure);
+      window.clearInterval(iv); cancelAnimationFrame(raf);
+    };
   }, []);
   return (
-    <div className="v4-live-wrap" ref={ref}>
-      <iframe className="v4-live" src="/apps/everneed/index.html#/home" scrolling="yes"
-        title="Everneed real app preview" loading="lazy"
-        style={{ width: box.w, height: box.h, transform: box.scale === 1 ? 'none' : `scale(${box.scale})` }} />
+    <div className="v11-scroll" ref={wrapRef}>
+      <iframe ref={frameRef} className="v11-live"
+        src="/apps/everneed/index.html?v=11#/home" scrolling="yes"
+        title="Everneed real app preview" />
     </div>
   );
 }
@@ -61,7 +92,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
       <div className="v4-notch" aria-hidden="true" />
       <div className="v4-screen" style={{ ['--app' as string]: p.color }}>
         {tab === 0 && (p.slug === 'everneed' ? (
-          <ScaledEverneed />
+          <LiveEverneed />
         ) : shot ? (
           <img className="v4-shot" src={shot} alt={`${p.name} — real captured screen`} />
         ) : (
@@ -100,6 +131,9 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
         )}
       </div>
     </div>
+      {p.slug === 'everneed' && (
+        <Link className="v11-open" to="/everneed/app">Open full app — scrolls full-screen →</Link>
+      )}
       <div className="v4-tabs" role="tablist" aria-label={`${p.name} phone tabs`}>
         {tabs.map((t, i) => (
           <button key={t} role="tab" aria-selected={tab === i}
