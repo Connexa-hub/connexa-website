@@ -128,7 +128,7 @@ function Detail({ p, onClose }: { p: Product; onClose: () => void }) {
 
         <div className="ps-detail-actions">
           <InstallButton p={p} big />
-          <Link className="ps-ghost" to={`/${p.slug}`}>See inside</Link>
+          <Link className="ps-ghost" to={p.slug === 'everneed' ? '/everneed/app' : `/${p.slug}#inside`} onClick={onClose}>See inside</Link>
         </div>
         {p.download && (
           <p className="ps-honest">Test build {p.download.version} — direct APK, not a store release yet.</p>
