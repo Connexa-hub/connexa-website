@@ -1,18 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { products, type Product } from '../data/products';
-import everneedLogo from '../worlds/everneed/logo.svg';
 import everneedShot from '../worlds/everneed/real-home.png';
-import addisLogo from '../worlds/addis/logo.png';
-import addIsIcon from '../worlds/add-is/icon.png';
-import simGatewayIcon from '../worlds/simgateway/icon.svg';
-import ungridIcon from '../worlds/ungrid/icon.svg';
-import cairnIcon from '../worlds/cairn/icon.svg';
-import playerIcon from '../worlds/player/icon.png';
 import playerShot1 from '../worlds/player/shot-1.webp';
 import playerShot2 from '../worlds/player/shot-2.webp';
 import playerShot3 from '../worlds/player/shot-3.webp';
 import playerShot4 from '../worlds/player/shot-4.webp';
+import CentralIcon from '../components/AppIcon';
+import Phone from '../components/Phone';
 
 /**
  * Connexa Store — direct installs before any store listing.
@@ -22,15 +17,6 @@ import playerShot4 from '../worlds/player/shot-4.webp';
  * Real logo assets from the product worlds; typographic mark
  * only where no asset is embedded yet.
  */
-const logoBySlug: Record<string, string> = {
-  everneed: everneedLogo,
-  addis: addisLogo,
-  'add-is': addIsIcon,
-  simgateway: simGatewayIcon,
-  ungrid: ungridIcon,
-  cairn: cairnIcon,
-  player: playerIcon,
-};
 
 const shotsBySlug: Record<string, string[]> = {
   everneed: [everneedShot],
@@ -60,21 +46,7 @@ function metaLine(p: Product): string {
   return 'Coming soon';
 }
 
-function AppIcon({ p, size = 72 }: { p: Product; size?: number }) {
-  const logo = logoBySlug[p.slug];
-  const style = { width: size, height: size, borderRadius: Math.round(size * 0.24) };
-  return logo ? (
-    <img className="ps-icon" style={style} src={logo} alt={`${p.name} icon`} />
-  ) : (
-    <span
-      className="ps-icon ps-mark"
-      style={{ ...style, background: p.color, fontSize: size * 0.42 }}
-      aria-hidden="true"
-    >
-      {p.glyph}
-    </span>
-  );
-}
+function AppIcon({ p, size = 72 }: { p: Product; size?: number }) { return <CentralIcon p={p} size={size} />; }
 
 function InstallButton({ p, big = false }: { p: Product; big?: boolean }) {
   if (p.download) {
@@ -165,6 +137,7 @@ function Detail({ p, onClose }: { p: Product; onClose: () => void }) {
           <p className="ps-honest">Pre-launch — not live for shopping yet. Join the channel to hear first.</p>
         )}
 
+        <div className="v4-detail-phone"><Phone p={p} /></div>
         {shots.length > 0 && (
           <div className="ps-shots">
             {shots.map((s, i) => (
