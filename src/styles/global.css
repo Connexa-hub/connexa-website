@@ -442,3 +442,12 @@ html,body{touch-action:auto;overscroll-behavior:auto}
 .v11-live{position:static;width:100%;min-height:100%;border:0;display:block;touch-action:pan-y}
 .v11-open{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:15px 20px;border-radius:999px;background:#0f6b4f;color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 14px 30px rgba(15,107,79,.4)}
 .v11-open:active{transform:scale(.98)}
+
+/* v12: guaranteed scroll range, no pinning */
+.v12-scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;background:#faf6ee;border-radius:42px}
+.v12-scroll::-webkit-scrollbar{display:none}
+.v12-live{position:static;width:100%;height:1500px;min-height:1500px;border:0;display:block;touch-action:pan-y}
+.v12-tabbar{position:sticky;bottom:12px;margin:-76px auto 12px;width:fit-content;display:flex;gap:2px;padding:5px;background:#fff;border:1px solid #e3e8e4;border-radius:999px;box-shadow:0 10px 26px rgba(11,61,46,.18);z-index:5}
+.v12-tabbar button{border:0;background:transparent;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;color:#5b6b62;cursor:pointer}
+.v12-tabbar button.on{background:#0f6b4f;color:#fff}
+.v12-open{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:15px 20px;border-radius:999px;background:#0f6b4f;color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 14px 30px rgba(15,107,79,.4)}
