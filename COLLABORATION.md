@@ -16,16 +16,18 @@ Product names and the owner's name are the identity that shows.
 ## Domain and contact emails
 
 Public website: https://connexahub.dpdns.org (www also works). Stop
-using the vercel.app address in public copy; it remains hosting only.
+using the hosting address in public copy; it remains hosting only.
 Domain expires 2027-12-29, free renewal before then.
 
 Split project emails (all @connexahub.dpdns.org): Connexa Hub general
 hello@connexahub.dpdns.org; founder/work isreal@connexahub.dpdns.org;
 partners partners@connexahub.dpdns.org; Everneed everneed@ / support@ /
 sellers@; UNGRID ungrid@; UNGRID CITY ungridcity@; Addis addis@; Omni
-omni@; SimGateway simgateway@; Unipay unipay@; Akinsoft akinsoft@.
+omni@; SimGateway simgateway@; Unipay unipay@; Akinsoft akinsoft@;
+Buildora buildora@; BOQQuote boqquote@; Cairn cairn@; Lucent lucent@.
 Each project uses only its own address; do not combine projects into
-one email.
+one email. A project with no assigned address uses hello@ labelled
+Connexa Hub general.
 
 ## Product sections
 

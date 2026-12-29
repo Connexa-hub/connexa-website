@@ -1,4 +1,4 @@
-import { connexaChannel, products } from '../data/products';
+import { connexaChannel, contacts, products } from '../data/products';
 
 export default function Join() {
   return (
@@ -10,6 +10,11 @@ export default function Join() {
           Connexa is the mother brand. Each product keeps its own channel for its
           own people — sellers and shoppers, launcher users, builders — never one
           link for everything.
+        </p>
+        <p style={{ maxWidth: 680 }}>
+          Connexa Hub general: <a href={`mailto:${contacts.general}`}>{contacts.general}</a>
+          {' · '}Partners: <a href={`mailto:${contacts.partners}`}>{contacts.partners}</a>
+          {' · '}Founder: <a href={`mailto:${contacts.founder}`}>{contacts.founder}</a>
         </p>
         <div className="card-grid">
           <div className="card">

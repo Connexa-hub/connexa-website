@@ -43,7 +43,7 @@ export interface Product {
   channel: Channel;
   repo: string | null; // public GitHub repo URL or null if private/none
   download?: Download;
-  /** Project contact email (@connexahub.dpdns.org), where one is assigned. */
+  /** Project contact email (@connexahub.dpdns.org). Each project shows only its own address. */
   email?: string;
   /** How this section is refreshed when the product changes. */
   syncNote?: string;
@@ -58,6 +58,7 @@ const CONNEXA_WHATSAPP =
 export const products: Product[] = [
   {
     slug: 'buildora',
+    email: 'buildora@connexahub.dpdns.org',
     name: 'Buildora',
     tagline: 'Watch it rise. Trust every stage.',
     description:
@@ -85,6 +86,7 @@ export const products: Product[] = [
   },
   {
     slug: 'boqquote',
+    email: 'boqquote@connexahub.dpdns.org',
     name: 'BOQQuote',
     tagline: 'Measure it. Price it. Get paid.',
     description:
@@ -139,6 +141,7 @@ export const products: Product[] = [
   },
   {
     slug: 'cairn',
+    email: 'cairn@connexahub.dpdns.org',
     name: 'Cairn',
     tagline: 'Your phone book, supercharged',
     description:
@@ -165,6 +168,7 @@ export const products: Product[] = [
   },
   {
     slug: 'player',
+    email: 'lucent@connexahub.dpdns.org',
     name: 'Player · Lucent',
     tagline: 'A cinema in your pocket',
     description:

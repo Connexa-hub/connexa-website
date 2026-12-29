@@ -25,7 +25,7 @@ export default function Founder() {
             </a>
           )}{' '}
           <Link className="btn" to="/join">All channels</Link>{' '}
-          <a className="btn" href={`mailto:${contacts.founder}`}>{contacts.founder}</a>
+          <a className="btn" href={`mailto:${contacts.founder}`}>Founder: {contacts.founder}</a>
         </p>
       </div>
     </section>
