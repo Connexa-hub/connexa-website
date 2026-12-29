@@ -1,5 +1,5 @@
 import { NavLink, Outlet, Link } from 'react-router-dom';
-import { products, socials } from '../data/products';
+import { products, socials, contacts } from '../data/products';
 import AppIcon from './AppIcon';
 import woven from '../assets/connexa-c-woven.png';
 
@@ -30,6 +30,10 @@ export default function Layout() {
         <div className="footer-links v4-center">
           <Link to="/store">Connexa Store</Link>
           {socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>)}
+        </div>
+        <div className="footer-links v4-center">
+          <a href={`mailto:${contacts.general}`}>{contacts.general}</a>
+          <a href={`mailto:${contacts.partners}`}>Partners: {contacts.partners}</a>
         </div>
         <p>Connexa builds in public. “Coming soon” apps are not live for public use yet.</p>
       </div></footer>

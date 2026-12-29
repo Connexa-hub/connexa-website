@@ -43,6 +43,8 @@ export interface Product {
   channel: Channel;
   repo: string | null; // public GitHub repo URL or null if private/none
   download?: Download;
+  /** Project contact email (@connexahub.dpdns.org), where one is assigned. */
+  email?: string;
   /** How this section is refreshed when the product changes. */
   syncNote?: string;
 }
@@ -110,6 +112,7 @@ export const products: Product[] = [
   },
   {
     slug: 'ungrid',
+    email: 'ungrid@connexahub.dpdns.org',
     name: 'UNGRID',
     tagline: 'Your phone. Your form.',
     description:
@@ -188,6 +191,7 @@ export const products: Product[] = [
   },
   {
     slug: 'everneed',
+    email: 'everneed@connexahub.dpdns.org',
     name: 'Everneed',
     tagline: 'Everything you need, delivered',
     description:
@@ -205,6 +209,7 @@ export const products: Product[] = [
   },
   {
     slug: 'omni',
+    email: 'omni@connexahub.dpdns.org',
     name: 'Omni',
     tagline: 'Agents that build with you',
     description:
@@ -222,6 +227,7 @@ export const products: Product[] = [
   },
   {
     slug: 'addis',
+    email: 'addis@connexahub.dpdns.org',
     name: 'Addis',
     tagline: 'Digital banking, simply',
     description:
@@ -256,6 +262,7 @@ export const products: Product[] = [
   },
   {
     slug: 'unipay',
+    email: 'unipay@connexahub.dpdns.org',
     name: 'Unipay',
     tagline: 'One payment layer',
     description:
@@ -273,6 +280,7 @@ export const products: Product[] = [
   },
   {
     slug: 'simgateway',
+    email: 'simgateway@connexahub.dpdns.org',
     name: 'SimGateway',
     tagline: 'Your SIM, bridged',
     description:
@@ -292,6 +300,19 @@ export const products: Product[] = [
 
 export const productBySlug = (slug: string): Product | undefined =>
   products.find((p) => p.slug === slug);
+
+/** Connexa Hub public domain and split contact emails. Each project
+ * uses only its own address; never combine projects into one email. */
+export const SITE_URL = 'https://connexahub.dpdns.org';
+export const contacts = {
+  general: 'hello@connexahub.dpdns.org',
+  founder: 'isreal@connexahub.dpdns.org',
+  partners: 'partners@connexahub.dpdns.org',
+  everneedSupport: 'support@connexahub.dpdns.org',
+  everneedSellers: 'sellers@connexahub.dpdns.org',
+  ungridCity: 'ungridcity@connexahub.dpdns.org',
+  akinsoft: 'akinsoft@connexahub.dpdns.org',
+};
 
 /** Mother-brand identity — investors, partners, builders. */
 export const connexaChannel: Channel = {

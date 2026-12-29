@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { products, connexaChannel } from '../data/products';
+import { products, connexaChannel, contacts } from '../data/products';
 import AppIcon from '../components/AppIcon';
 import Phone from '../components/Phone';
 import woven from '../assets/connexa-c-woven.png';
@@ -70,7 +70,7 @@ export default function Home() {
           <img src={akinsoft} alt="Akinsoft Homes icon" width={72} height={72} style={{ borderRadius: 18 }} />
           <h2>Akinsoft Homes</h2>
           <p>Building &amp; real estate line — projects, site work and homes, with BOQQuote for estimates.</p>
-          <Link className="btn btn-gold" to="/boqquote">Estimate with BOQQuote</Link>
+          <Link className="btn btn-gold" to="/boqquote">Estimate with BOQQuote</Link> <a className="btn" href={"mailto:"+contacts.akinsoft}>{contacts.akinsoft}</a>
         </article>
         <article className="v4-line-card">
           <img src={woven} alt="Connexa woven C" width={72} height={72} />

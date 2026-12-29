@@ -151,6 +151,9 @@ function Detail({ p, onClose }: { p: Product; onClose: () => void }) {
         </ol>
         <p className="ps-honest">Only download Connexa apps from Connexa Hub.</p>
 
+        {p.email && (
+          <p className="ps-honest">Contact {p.name}: <a href={`mailto:${p.email}`}>{p.email}</a></p>
+        )}
         {p.channel.url && (
           <a className="ps-channel" href={p.channel.url} target="_blank" rel="noreferrer">
             Join {p.channel.label} →

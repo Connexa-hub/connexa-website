@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { connexaChannel } from '../data/products';
+import { connexaChannel, contacts } from '../data/products';
 
 export default function Founder() {
   return (
@@ -24,7 +24,8 @@ export default function Founder() {
               Join the {connexaChannel.label}
             </a>
           )}{' '}
-          <Link className="btn" to="/join">All channels</Link>
+          <Link className="btn" to="/join">All channels</Link>{' '}
+          <a className="btn" href={`mailto:${contacts.founder}`}>{contacts.founder}</a>
         </p>
       </div>
     </section>

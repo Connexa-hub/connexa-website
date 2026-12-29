@@ -64,12 +64,21 @@ npm run preview    # preview the production build
 3. Add one `<Route>` line in `src/App.tsx`.
 Nav cards, orbit planet, footer and Join update automatically from the data.
 
+## Domain and contact
+
+Public website: https://connexahub.dpdns.org (www also works). The
+vercel.app address is hosting only — never use it in public copy.
+Split project emails, all @connexahub.dpdns.org: Connexa Hub general
+hello@, founder/work isreal@, partners partners@, Everneed everneed@ /
+support@ / sellers@, UNGRID ungrid@, UNGRID CITY ungridcity@, Addis
+addis@, Omni omni@, SimGateway simgateway@, Unipay unipay@, Akinsoft
+akinsoft@. Each project uses only its own address.
+
 ## Deploy
 
 **Vercel (recommended):** import the GitHub repo, framework preset "Vite",
 build `npm run build`, output `dist`. `vercel.json` already rewrites all
-routes to `index.html` so deep links like `/buildora` work. Add the custom
-domain in Vercel → Settings → Domains when ready.
+routes to `index.html` so deep links like `/buildora` work. Public domain connexahub.dpdns.org is attached; vercel.app remains hosting only.
 
 **GitHub Pages:** build with the repo sub-path, then publish `dist/`:
 ```bash

@@ -77,6 +77,9 @@ export default function WorldPage({ product }: { product: Product; children?: Re
             <Link className="btn" to="/join">Join the waitlist</Link>
           </>
         )}
+        {product.email && (
+          <p>Contact {product.name}: <a href={`mailto:${product.email}`}>{product.email}</a></p>
+        )}
         <ShareBar title={product.name} />
       </div>
     </section>
