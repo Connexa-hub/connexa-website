@@ -102,8 +102,8 @@ export const products: Product[] = [
     channel: { label: 'BOQQuote WhatsApp Channel', url: 'https://whatsapp.com/channel/0029Vb9bVdP65yD4mBuDQJ2H', audience: 'Builders & estimators' },
     repo: 'https://github.com/Connexa-hub/BOQQuote',
     download: {
-      version: 'v0.7.7',
-      url: 'https://github.com/Connexa-hub/BOQQuote/releases/download/v0.7.7/BOQQuote-v0.7.7.apk',
+      version: 'v0.7.10',
+      url: 'https://github.com/Connexa-hub/BOQQuote/releases/download/v0.7.10/BOQQuote-v0.7.10.apk',
     },
     syncNote:
       'This section is refreshed from the BOQQuote repository at every release: midnight-and-lime tokens and the living-sky header stay exact, and the download link moves to the newest verified test build.',
