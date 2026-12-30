@@ -133,8 +133,8 @@ export const products: Product[] = [
     channel: { label: 'UNGRID WhatsApp Channel', url: 'https://whatsapp.com/channel/0029Vb9Ztwq545upetgEp42r', audience: 'Launcher users & testers' },
     repo: 'https://github.com/Connexa-hub/Ungrid-downloads',
     download: {
-      version: 'v0.12.17-stage3',
-      url: 'https://github.com/Connexa-hub/Ungrid-downloads/releases/download/v0.12.17-stage3/Ungrid-v0.12.17-stage3.apk',
+      version: 'v0.12.18-stage3',
+      url: 'https://github.com/Connexa-hub/Ungrid-downloads/releases/download/v0.12.18-stage3/Ungrid-v0.12.18-stage3.apk',
     },
     syncNote:
       'This section is refreshed from the UNGRID repository at every stage release: Porcelain Arc tokens (porcelain, petrol, tangerine, mint, gold) and home behaviour stay exact, and the download link moves to the newest verified test build.',
@@ -160,8 +160,8 @@ export const products: Product[] = [
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Early users' },
     repo: 'https://github.com/Connexa-hub/Cairn-downloads',
     download: {
-      version: 'v1.6.0',
-      url: 'https://github.com/Connexa-hub/Cairn-downloads/releases/download/v1.6.0/cairn-test-v1.6.0.apk',
+      version: 'v1.6.1',
+      url: 'https://github.com/Connexa-hub/Cairn-downloads/releases/download/v1.6.1/Cairn-v1.6.1.apk',
     },
     syncNote:
       'This section is refreshed from the Cairn downloads repository at every release: pill-tab recents design and the bold C mark stay exact, and the download link moves to the newest verified test build.',
