@@ -78,8 +78,8 @@ export const products: Product[] = [
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Builders & early users' },
     repo: 'https://github.com/Connexa-hub/Buildora-downloads',
     download: {
-      version: 'v0.71.0',
-      url: 'https://github.com/Connexa-hub/Buildora-downloads/releases/download/v0.71.0/buildora-test-v0.71.0.apk',
+      version: 'v0.72.1',
+      url: 'https://github.com/Connexa-hub/Buildora-downloads/releases/download/v0.72.1/buildora-test-v0.72.1.apk',
     },
     syncNote:
       'This section is refreshed from the Buildora repository at every release: screens and tokens follow the locked warm-ivory, navy and amber-orange design, and the download link moves to the newest verified test build.',
@@ -187,8 +187,8 @@ export const products: Product[] = [
     channel: { label: 'Connexa Hub WhatsApp Channel', url: CONNEXA_WHATSAPP, audience: 'Builders & early users' },
     repo: 'https://github.com/Connexa-hub/Lucent-downloads',
     download: {
-      version: 'v0.203',
-      url: 'https://github.com/Connexa-hub/Lucent-downloads/releases/download/v0.203/Lucent-v0.203.apk',
+      version: 'v0.204',
+      url: 'https://github.com/Connexa-hub/Lucent-downloads/releases/download/v0.204/Lucent-v0.204.apk',
     },
     syncNote:
       'This section is refreshed from the Lucent downloads repository at every release: cinema-dark tokens and player layout stay exact, and the download link moves to the newest verified test build.',
