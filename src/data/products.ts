@@ -133,8 +133,8 @@ export const products: Product[] = [
     channel: { label: 'UNGRID WhatsApp Channel', url: 'https://whatsapp.com/channel/0029Vb9Ztwq545upetgEp42r', audience: 'Launcher users & testers' },
     repo: 'https://github.com/Connexa-hub/Ungrid-downloads',
     download: {
-      version: 'v0.12.30-stage3',
-      url: 'https://github.com/Connexa-hub/Ungrid-downloads/releases/download/v0.12.30-stage3/Ungrid-v0.12.30-stage3.apk',
+      version: 'v0.12.34-stage3',
+      url: 'https://github.com/Connexa-hub/Ungrid-downloads/releases/download/v0.12.34-stage3/Ungrid-v0.12.34-stage3.apk',
     },
     syncNote:
       'This section is refreshed from the UNGRID repository at every stage release: Porcelain Arc tokens (porcelain, petrol, tangerine, mint, gold) and home behaviour stay exact, and the download link moves to the newest verified test build.',
