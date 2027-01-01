@@ -43,9 +43,9 @@ export default function WorldPage({ product }: { product: Product; children?: Re
 
         <h2 style={{ marginTop: 36 }}>Inside {product.name}</h2>
         <p>{isEverneed
-          ? 'View freely — this is the real Everneed app, complete in the phone. Creating or account actions prompt you to get the app or join the waitlist.'
+          ? 'View freely — this is the real Everneed app preview in the phone, staging test data only. Shopping is not live yet; creating or account actions prompt you to join the waitlist.'
           : 'Real screenshots, exactly as the app looks — swipe through, tap any shot for full view.'}</p>
-        {isEverneed && <p><Link className="btn btn-gold" to="/everneed/app">Open Everneed web portal / Log in</Link></p>}
+        {isEverneed && <p><Link className="btn btn-gold" to="/everneed/app">Everneed web portal (pre-launch) / Log in or join waitlist</Link></p>}
         {isEverneed
           ? <div className="v4-single-phone"><Phone p={product} big /></div>
           : <ScreenshotCarousel p={product} />}

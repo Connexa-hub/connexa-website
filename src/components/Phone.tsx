@@ -88,7 +88,7 @@ export default function Phone({ p, big = false }: { p: Product; big?: boolean })
       </div>
     </div>
       {p.slug === 'everneed' && (
-        <Link className="v13-open" to="/everneed/app">Open full app — scrolls full-screen →</Link>
+        <Link className="v13-open" to="/everneed/app">Open app preview — scrolls full-screen →</Link>
       )}
       <div className="v4-tabs" role="tablist" aria-label={`${p.name} phone tabs`}>
         {tabs.map((t, i) => (

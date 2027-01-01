@@ -26,7 +26,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">Connexa Hub · apps, exactly as they are</p>
           <h1>One identity.<br /><em>Many worlds.</em></h1>
-          <p className="v4-lead">Every Connexa app with its real icon, real screens and honest status — tap any app, step inside its phone, install direct.</p>
+          <p className="v4-lead">Every Connexa app with its real icon, real screens and honest status — tap any app and step inside its phone. Available test builds install direct; coming-soon apps are notify or waitlist only.</p>
           <div className="v4-cta">
             <Link className="btn btn-gold" to="/store">Open Connexa Store</Link>
             <Link className="btn" to="/everneed"><AppIcon p={everneed} size={22} /> Everneed</Link>
